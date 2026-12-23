@@ -1,5 +1,16 @@
 :root { color: #23322d; background: #f5f2eb; font-family: system-ui, sans-serif; }
-html[data-imantas-theme="dark"] { color: var(--imantas-ink); background: var(--imantas-paper); }
+html[data-imantas-theme="dark"] {
+  color-scheme: dark;
+  color: var(--imantas-ink);
+  background: var(--imantas-paper);
+  --imantas-paper: #111715;
+  --imantas-surface: #1b2420;
+  --imantas-ink: #f0f3ef;
+  --imantas-muted: #aab6af;
+  --imantas-line: #35433d;
+  --imantas-green: #72b99b;
+  --imantas-header: #1b2420f5;
+}
 * { box-sizing: border-box; }
 body { margin: 0; }
 .imantas-app-header { gap: 1rem; }
