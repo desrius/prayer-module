@@ -5,11 +5,6 @@
     "moduleResolution": "Bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "baseUrl": ".",
-    "paths": {
-      "@desrius/app-shell": ["../imantas-platform/packages/app-shell/src/index.tsx"],
-      "@desrius/app-config": ["../imantas-platform/packages/app-config/src/index.ts"]
-    },
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,

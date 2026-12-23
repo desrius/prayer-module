@@ -53,9 +53,7 @@ pnpm exec wrangler d1 migrations apply imantas-prayer --remote
 pnpm run deploy
 ```
 
-The shared catalogue has a local Prayer entry. The platform packages have prepared
-versions `@desrius/app-config@0.1.3`, `@desrius/platform-client@0.1.3`, and
-`@desrius/app-shell@0.1.4`; they must be published before consumers are updated and
-redeployed. The pending catalogue also contains Bible, so ensure Bible is reachable
-before publishing that catalogue. The Bible app must be deployed for Scripture links
-to work. Publish this app's GitHub repository later.
+The shared catalogue includes Prayer and Bible through
+`@desrius/app-config@0.1.3`, `@desrius/platform-client@0.1.3`, and
+`@desrius/app-shell@0.1.4`. The Bible app must be deployed for Scripture links to
+work. Publish this app's GitHub repository later.

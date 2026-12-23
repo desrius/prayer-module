@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@desrius/app-shell':
-        specifier: ^0.1.3
-        version: 0.1.3(react@19.3.1)
+        specifier: ^0.1.4
+        version: 0.1.4(react@19.3.1)
       '@desrius/auth-server':
         specifier: ^0.1.0
         version: 0.1.0
@@ -18,8 +18,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@desrius/platform-client':
-        specifier: ^0.1.2
-        version: 0.1.2
+        specifier: ^0.1.3
+        version: 0.1.3
       react:
         specifier: ^19.0.0
         version: 19.3.1
@@ -205,11 +205,11 @@ packages:
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
 
-  '@desrius/app-config@0.1.2':
-    resolution: {integrity: sha512-z56mgwmyf5Tp4Liz0O3GbX1IvEOe6Uy/RzmJB0QmGitnTh+AnZmFkJNuuOOTFrYtvspfpa7qidhIuzprAhNU6g==, tarball: https://npm.pkg.github.com/download/@desrius/app-config/0.1.2/ff7dea51060fc213c90532e7dcea25b192e55f11}
+  '@desrius/app-config@0.1.3':
+    resolution: {integrity: sha512-fQ/1Pvk7YI6AN2U5D7Znxu83yWGEhmStJzgT79EY9wX7eW2oH4gPM6TUTHaKap+mvo7rqneN+1JyMnkEQ1hj/w==, tarball: https://npm.pkg.github.com/download/@desrius/app-config/0.1.3/a56250a4cbac812327af418ac055a72a913fc3f5}
 
-  '@desrius/app-shell@0.1.3':
-    resolution: {integrity: sha512-O9Ak03ih2lvanrLli9sT/KJ1AV00H4LdXBH/8acbRkniA7iv+QlLd2mAQXqB/dQxO3ZKTBuOpCT9U+ZJBiNLzA==, tarball: https://npm.pkg.github.com/download/@desrius/app-shell/0.1.3/1a73edf1f92fe5627ac57347e9f3b990583c48de}
+  '@desrius/app-shell@0.1.4':
+    resolution: {integrity: sha512-mEiBV8976gcPhTCPikDadF4zk+uzBvJZ3ZGKgnRgW8SYCG6Kmv++pF/zoDKI/+aSOy0dJa4l4ymcFMIlD1stZQ==, tarball: https://npm.pkg.github.com/download/@desrius/app-shell/0.1.4/62ee330d20fa5476adcf43aa285565f84e397b18}
     peerDependencies:
       react: ^19.0.0
 
@@ -222,8 +222,8 @@ packages:
   '@desrius/design-tokens@0.1.0':
     resolution: {integrity: sha512-FBOxpfgBc6wY0051f5L45WQF76G65DmocIRhqnL/DZBw6MBDwMUdGC0IGOFVKP9nOwznuFwHsrjsRH/opUY0Tw==, tarball: https://npm.pkg.github.com/download/@desrius/design-tokens/0.1.0/b91e6ee84aed7031c784cd3cc70bed243bf471ac}
 
-  '@desrius/platform-client@0.1.2':
-    resolution: {integrity: sha512-OHHPrJhAmU3hOjElEIyanTxiYO3oyyultKlCq/EKRQWn0V9xo/4deb/ng+BrBVGe8cur+RmdFhH0Fdbt6joS6g==, tarball: https://npm.pkg.github.com/download/@desrius/platform-client/0.1.2/8fc62ff40f4c02745e914c42346ed9f5040bd998}
+  '@desrius/platform-client@0.1.3':
+    resolution: {integrity: sha512-42MVnTOuZbB7Z5S+7ub/nUDeC/sfNSOw1TkTDtZvtHTvR6Q/awO0+ICWvapya4/Bw59AR0hVbXEyawIbBEsFJw==, tarball: https://npm.pkg.github.com/download/@desrius/platform-client/0.1.3/6280eec712c80f421c0d1042128a105fdb81d231}
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -1332,11 +1332,11 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@desrius/app-config@0.1.2': {}
+  '@desrius/app-config@0.1.3': {}
 
-  '@desrius/app-shell@0.1.3(react@19.3.1)':
+  '@desrius/app-shell@0.1.4(react@19.3.1)':
     dependencies:
-      '@desrius/app-config': 0.1.2
+      '@desrius/app-config': 0.1.3
       react: 19.3.1
 
   '@desrius/auth-client@0.1.0': {}
@@ -1347,9 +1347,9 @@ snapshots:
 
   '@desrius/design-tokens@0.1.0': {}
 
-  '@desrius/platform-client@0.1.2':
+  '@desrius/platform-client@0.1.3':
     dependencies:
-      '@desrius/app-config': 0.1.2
+      '@desrius/app-config': 0.1.3
       '@desrius/auth-client': 0.1.0
 
   '@emnapi/runtime@1.11.3':
