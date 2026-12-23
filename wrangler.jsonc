@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imantas-prayer",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [{ "pattern": "prayer.imantas.de", "custom_domain": true }],
+  "vars": { "AUTH_URL": "https://auth.imantas.de" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "imantas-prayer", "database_id": "1754a649-a96b-4757-a588-3a5a9f29b33f", "migrations_dir": "migrations" }
+  ]
+}

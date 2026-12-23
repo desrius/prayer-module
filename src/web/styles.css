@@ -1,0 +1,34 @@
+:root { color: #23322d; background: #f5f2eb; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.imantas-app-header { gap: 1rem; }
+.imantas-app-switcher { margin-left: auto; }
+.prayer { max-width: 1000px; padding: 2rem 1.25rem 5rem; margin: auto; }
+.intro { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.4rem, 7vw, 4rem); margin: .2rem 0; }
+h2 { font-family: Georgia, serif; }
+.eyebrow { font-size: .75rem; letter-spacing: .16em; font-weight: 700; }
+.muted { color: #63726a; font-size: .85rem; }
+.prayer > section { margin: 2.5rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+.card, .dialog { background: white; border: 1px solid #e1e5df; border-radius: 1rem; padding: 1.25rem; overflow-wrap: anywhere; }
+.card h3 { margin-top: 0; }
+.card > p:not(.muted) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.filters { display: flex; gap: .75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.collection-form { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
+.collection-list { padding: 0; list-style: none; }
+.collection-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; border-bottom: 1px solid #e1e5df; padding: .5rem 0; }
+.collection-list .actions { margin: 0; }
+label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 600; }
+input, textarea, select, button { font: inherit; color: inherit; background: white; border: 1px solid #c8d0ca; border-radius: .5rem; padding: .65rem; min-width: 0; }
+textarea { min-height: 6rem; resize: vertical; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+a { color: #355d4d; }
+.dialog { width: min(calc(100% - 2rem), 640px); max-height: 90vh; overflow: auto; }
+.dialog::backdrop { background: #15241dbb; }
+.form { display: grid; gap: 1rem; }
+fieldset { display: grid; gap: .5rem; border: 1px solid #c8d0ca; }
+.text { white-space: pre-wrap; }
+@media (max-width: 560px) { .intro { flex-wrap: wrap; } .dialog { width: calc(100% - .8rem); max-height: 96vh; } }
