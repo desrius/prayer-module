@@ -1,5 +1,5 @@
-import { HomeLink } from "@desrius/app-shell";
-import { apps, createPlatformClient } from "@desrius/platform-client";
+import { AppHeader } from "@desrius/app-shell";
+import { createPlatformClient } from "@desrius/platform-client";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { dailyFocus, passageSchema, type Prayer, type PrayerDetail, type PrayerInput, type PrayerPassage } from "../shared/prayer";
 
@@ -128,13 +128,16 @@ export function App() {
     [p.title, p.description, p.subject, p.context, ...p.groups, ...p.labels].join(" ").toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const bibleUrl = (p: PrayerPassage) => `https://bible.imantas.de/?book=${encodeURIComponent(p.bookId)}&chapter=${p.chapter}${p.startVerse ? `&verse=${p.startVerse}` : ""}`;
 
-  return <div className="imantas-app-shell"><header className="imantas-app-header"><HomeLink /><strong>Gebet</strong>
-    <label className="imantas-app-switcher"><span className="imantas-sr-only">App wechseln</span><select aria-label="App wechseln" value="" onChange={(e) => {
-      const target = apps.find((item) => item.id === e.target.value); if (target) location.assign(target.url);
-    }}><option value="">Gebet</option>{apps.map((app) => <option value={app.id} key={app.id}>{app.name}</option>)}</select></label>
-    {signedIn && <button disabled={busy} onClick={() => void run(async () => {
-      await auth.signOut(); setSignedIn(false); setPrayers([]); setCollections([]); setFocus([]); setEditing(null); setDetail(null); setSession(null);
-    })}>Abmelden</button>}</header>
+  return <div className="imantas-app-shell">
+    <AppHeader
+      appId="prayer"
+      appName="Gebet"
+      accountAction={signedIn
+        ? <button disabled={busy} onClick={() => void run(async () => {
+            await auth.signOut(); setSignedIn(false); setPrayers([]); setCollections([]); setFocus([]); setEditing(null); setDetail(null); setSession(null);
+          })}>Abmelden</button>
+        : signedIn === false && <a href={auth.loginUrl(location.href)}>Anmelden</a>}
+    />
     <main className="prayer">
       {signedIn === null ? <p role={error ? "alert" : "status"}>{error ? "Die Anmeldung ist gerade nicht erreichbar." : "Wird geladen …"}</p> : !signedIn ?
         <><h1>Gebet</h1><p>Melde dich an, um deine privaten Gebete zu sehen.</p><a href={auth.loginUrl(location.href)}>Anmelden</a></> :
