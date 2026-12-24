@@ -4,7 +4,7 @@ import { prayerApi } from "./prayer";
 interface Env { ASSETS: Fetcher; DB: D1Database; AUTH_URL: string }
 const verifiers = new Map<string, ReturnType<typeof createAuthVerifier>>();
 const securityHeaders = {
-  "Content-Security-Policy": "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://auth.imantas.de http://localhost:8788; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  "Content-Security-Policy": "default-src 'self'; style-src 'self'; script-src 'self' 'sha256-F50i6sSzK7lKN+AuX8BF1utcJRTxORX8AounsVkSOqw='; img-src 'self' data:; connect-src 'self' https://auth.imantas.de http://localhost:8788; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY"
