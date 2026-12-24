@@ -1,4 +1,4 @@
-import { AppHeader } from "@desrius/app-shell";
+import { AppShell } from "@desrius/app-shell";
 import { createPlatformClient } from "@desrius/platform-client";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { dailyFocus, passageSchema, type Prayer, type PrayerDetail, type PrayerInput, type PrayerPassage } from "../shared/prayer";
@@ -38,6 +38,7 @@ function Modal({ label, onDismiss, children }: { label: string; onDismiss: () =>
 
 export function App() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [accountName, setAccountName] = useState<string>();
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [prayers, setPrayers] = useState<Prayer[]>([]);
@@ -70,6 +71,7 @@ export function App() {
         if (!active) return;
         setSignedIn(Boolean(account));
         if (!account) return;
+        setAccountName(account.user.name);
         const list = await reload();
         const saved = await api<string[] | null>(`/focus/${today()}`);
         if (!active) return;
@@ -128,16 +130,16 @@ export function App() {
     [p.title, p.description, p.subject, p.context, ...p.groups, ...p.labels].join(" ").toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const bibleUrl = (p: PrayerPassage) => `https://bible.imantas.de/?book=${encodeURIComponent(p.bookId)}&chapter=${p.chapter}${p.startVerse ? `&verse=${p.startVerse}` : ""}`;
 
-  return <div className="imantas-app-shell">
-    <AppHeader
+  return <AppShell
       appId="prayer"
       appName="Gebet"
+      accountName={accountName}
       accountAction={signedIn
-        ? <button disabled={busy} onClick={() => void run(async () => {
-            await auth.signOut(); setSignedIn(false); setPrayers([]); setCollections([]); setFocus([]); setEditing(null); setDetail(null); setSession(null);
+        ? <button className="imantas-sign-out" type="button" disabled={busy} onClick={() => void run(async () => {
+            await auth.signOut(); setSignedIn(false); setAccountName(undefined); setPrayers([]); setCollections([]); setFocus([]); setEditing(null); setDetail(null); setSession(null);
           })}>Abmelden</button>
         : signedIn === false && <a href={auth.loginUrl(location.href)}>Anmelden</a>}
-    />
+    >
     <main className="prayer">
       {signedIn === null ? <p role={error ? "alert" : "status"}>{error ? "Die Anmeldung ist gerade nicht erreichbar." : "Wird geladen …"}</p> : !signedIn ?
         <><h1>Gebet</h1><p>Melde dich an, um deine privaten Gebete zu sehen.</p><a href={auth.loginUrl(location.href)}>Anmelden</a></> :
@@ -241,5 +243,5 @@ export function App() {
             })}>{session.index + 1 >= session.ids.length ? "Abschließen" : "Weiter / überspringen"}</button>
             <button disabled={busy} onClick={() => void run(async () => { await api(`/sessions/${session.id}`, "POST"); setSession({ ...session, finished: true }); })}>Beenden</button></div>{error && <p role="alert">Die Aktion ist fehlgeschlagen.</p>}</>}
     </Modal>}
-  </div>;
+  </AppShell>;
 }

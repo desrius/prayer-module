@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@desrius/app-shell':
-        specifier: ^0.1.4
-        version: 0.1.4(react@19.3.1)
+        specifier: ^0.1.5
+        version: 0.1.5(react@19.3.1)
       '@desrius/auth-server':
         specifier: ^0.1.0
         version: 0.1.0
@@ -208,8 +208,8 @@ packages:
   '@desrius/app-config@0.1.3':
     resolution: {integrity: sha512-fQ/1Pvk7YI6AN2U5D7Znxu83yWGEhmStJzgT79EY9wX7eW2oH4gPM6TUTHaKap+mvo7rqneN+1JyMnkEQ1hj/w==, tarball: https://npm.pkg.github.com/download/@desrius/app-config/0.1.3/a56250a4cbac812327af418ac055a72a913fc3f5}
 
-  '@desrius/app-shell@0.1.4':
-    resolution: {integrity: sha512-mEiBV8976gcPhTCPikDadF4zk+uzBvJZ3ZGKgnRgW8SYCG6Kmv++pF/zoDKI/+aSOy0dJa4l4ymcFMIlD1stZQ==, tarball: https://npm.pkg.github.com/download/@desrius/app-shell/0.1.4/62ee330d20fa5476adcf43aa285565f84e397b18}
+  '@desrius/app-shell@0.1.5':
+    resolution: {integrity: sha512-6oBMJQv/jGHLScq+xMjmtlslFZZHCFtHS2uPLFdQrOXodqsqcIDXj/3odYYyOMF7Fmp3fqZMKSeyC0pIWShShg==, tarball: https://npm.pkg.github.com/download/@desrius/app-shell/0.1.5/dfdefc3bdc081f9a0fe61a2edce7c9821703f39d}
     peerDependencies:
       react: ^19.0.0
 
@@ -1334,7 +1334,7 @@ snapshots:
 
   '@desrius/app-config@0.1.3': {}
 
-  '@desrius/app-shell@0.1.4(react@19.3.1)':
+  '@desrius/app-shell@0.1.5(react@19.3.1)':
     dependencies:
       '@desrius/app-config': 0.1.3
       react: 19.3.1
