@@ -36,6 +36,60 @@ function Modal({ label, onDismiss, children }: { label: string; onDismiss: () =>
   return <dialog ref={ref} className="dialog" aria-labelledby={label} onCancel={(event) => { event.preventDefault(); onDismiss(); }}>{children}</dialog>;
 }
 
+function NumberField({
+  value,
+  onValueChange,
+  min,
+  max,
+  nullable = false,
+  ...props
+}: {
+  value: number | null;
+  onValueChange: (value: number | null) => void;
+  min: number;
+  max: number;
+  nullable?: boolean;
+  required?: boolean;
+}) {
+  const format = (next: number | null) => next === null || next === 0 ? "" : String(next);
+  const [draft, setDraft] = useState(format(value));
+  const focused = useRef(false);
+
+  useEffect(() => {
+    if (!focused.current) setDraft(format(value));
+  }, [value]);
+
+  return (
+    <input
+      {...props}
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      value={draft}
+      onFocus={() => { focused.current = true; }}
+      onBlur={() => {
+        focused.current = false;
+        let next = draft === "" ? (nullable ? null : min) : Number(draft);
+        if (next !== null && Number.isFinite(next)) {
+          next = Math.min(max, Math.max(min, next));
+          onValueChange(next);
+          setDraft(format(next));
+        } else {
+          onValueChange(nullable ? null : min);
+          setDraft("");
+        }
+      }}
+      onChange={(event) => {
+        const next = event.target.value;
+        if (next !== "" && !/^\d*$/.test(next)) return;
+        setDraft(next);
+        if (next === "") onValueChange(nullable ? null : min);
+        else onValueChange(Number(next));
+      }}
+    />
+  );
+}
+
 export function App() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [accountName, setAccountName] = useState<string>();
@@ -197,8 +251,8 @@ export function App() {
         <fieldset><legend>Bibelstellen</legend>
           {editing.passages.map((passage, index) => <fieldset key={index}><legend>Bibelstelle {index + 1}</legend>
             <label>Buchkürzel<input required pattern="[A-Z0-9]{3}" maxLength={3} value={passage.bookId} onChange={(e) => setEditing({ ...editing, passages: editing.passages.map((p, i) => i === index ? { ...p, bookId: e.target.value.toUpperCase() } : p) })} /></label>
-            <label>Kapitel<input type="number" min={1} max={200} required value={passage.chapter} onChange={(e) => setEditing({ ...editing, passages: editing.passages.map((p, i) => i === index ? { ...p, chapter: Number(e.target.value) } : p) })} /></label>
-            <label>Vers (optional)<input type="number" min={1} max={200} value={passage.startVerse ?? ""} onChange={(e) => setEditing({ ...editing, passages: editing.passages.map((p, i) => i === index ? { ...p, startVerse: e.target.value ? Number(e.target.value) : undefined, endVerse: undefined } : p) })} /></label>
+            <label>Kapitel<NumberField min={1} max={200} required value={passage.chapter} onValueChange={(next) => setEditing({ ...editing, passages: editing.passages.map((p, i) => i === index ? { ...p, chapter: next ?? 1 } : p) })} /></label>
+            <label>Vers (optional)<NumberField min={1} max={200} nullable value={passage.startVerse ?? null} onValueChange={(next) => setEditing({ ...editing, passages: editing.passages.map((p, i) => i === index ? { ...p, startVerse: next ?? undefined, endVerse: undefined } : p) })} /></label>
             <button type="button" onClick={() => setEditing({ ...editing, passages: editing.passages.filter((_, i) => i !== index) })}>Bibelstelle entfernen</button>
           </fieldset>)}
           <button type="button" disabled={editing.passages.length >= 20} onClick={() => setEditing({ ...editing, passages: [...editing.passages, { bookId: "", chapter: 1 }] })}>Bibelstelle hinzufügen</button>
